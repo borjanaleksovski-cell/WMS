@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.Views.InvoiceDetailPage"
+             Title="InvoiceDetailPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Entry Placeholder="Transactor Name" Text="{Binding TransactorName}" />
+            <Entry Placeholder="Type (Receive or Shipment)" Text="{Binding Type}" />
+            <Picker Title="Select Item"
+                    ItemsSource="{Binding AvailableItems}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding SelectedItem}" />
+            <Entry Placeholder="Quantity"
+                   Keyboard="Numeric"
+                   Text="{Binding Quantity}" />
+            <Button Text="Save Invoice"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="Teal"
+                    TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

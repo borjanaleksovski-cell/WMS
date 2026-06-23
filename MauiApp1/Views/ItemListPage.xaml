@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.ItemListPage"
+             Title="ItemListPage">
+
+
+    <StackLayout Padding="10">
+        <Button Text="Add Item"
+                Command="{Binding AddItemCommand}"
+                BackgroundColor="DarkOliveGreen"
+                TextColor="Black" />
+
+        <CollectionView ItemsSource="{Binding Items}" Margin="0,10,0,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5" Padding="10" BackgroundColor="#f7f7f7" CornerRadius="10">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding Description}" FontSize="14" TextColor="Gray" />
+                            <Label Text="Barcode:" FontSize="12" TextColor="DarkGray" />
+                            <Label Text="{Binding Quantity, StringFormat='Quantity: {0}'}" FontSize="13" TextColor="DarkSlateGray" />
+                            <Label Text="{Binding Barcode}" FontSize="14" TextColor="DarkBlue" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </StackLayout>
+
+</ContentPage>

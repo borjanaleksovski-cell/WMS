@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiApp1.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:MauiApp1.Views"
+    Title="MauiApp1">
+
+    <FlyoutItem Title="Welcome" Icon="person.png">
+        <ShellContent ContentTemplate="{DataTemplate views:WelcomePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Inventory" Route="Items">
+        <ShellContent ContentTemplate="{DataTemplate views:ItemListPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Invoices" Route="Invoices">
+        <ShellContent ContentTemplate="{DataTemplate views:InvoicePage}" />
+    </FlyoutItem>
+</Shell>
